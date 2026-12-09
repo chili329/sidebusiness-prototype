@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c2410c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Yuesao Match – app prototype</title>
+<meta name="claude:search" content="A phone-style app prototype for finding and offering postpartum confinement care (坐月子 / yuesao). Families browse caregivers, request a video call and track a plan; caregivers manage requests, their profile and how they get paid. Warm orange look, English and Traditional Chinese, sample data only.">
+<style>
+:root{--bg:#fbf7f2;--card:#fff;--ink:#2a2420;--mut:#7a6e65;--acc:#c2410c;--acc2:#fde8d9;--line:#eadfd3;--ok:#2f7d4f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1714;--card:#262019;--ink:#f3ebe3;--mut:#b3a699;--acc:#fb923c;--acc2:#3a2618;--line:#3b3229;--ok:#6fcf97;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1714;--card:#262019;--ink:#f3ebe3;--mut:#b3a699;--acc:#fb923c;--acc2:#3a2618;--line:#3b3229;--ok:#6fcf97;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}
+#app{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;position:relative;background:var(--bg)}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+header b{font-size:18px}
+main{flex:1;overflow-y:auto;padding:14px}
+nav{display:flex;border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:8px 4px;min-height:56px;font:inherit;font-size:12px;cursor:pointer}
+nav button span{display:block;font-size:22px;line-height:1.1}
+nav button.on{color:var(--acc);font-weight:600}
+button{font:inherit;cursor:pointer;color:inherit}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;min-height:40px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px}
+.pill.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:14px;padding:13px 18px;min-height:48px;font-weight:600;width:100%;margin-top:8px}
+.btn.g{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.mut{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:12px;background:var(--acc2);color:var(--acc);border-radius:999px;padding:2px 9px;margin:2px 4px 2px 0}
+.tag.v{background:transparent;color:var(--ok);border:1px solid var(--ok)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}.chips .pill{white-space:nowrap}
+.bar{height:8px;background:var(--line);border-radius:9px;margin:8px 0}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.step{display:flex;gap:10px;padding:8px 0}.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;flex:none}.dot.d{background:var(--ok);border-color:var(--ok);color:#fff}
+.ov{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:5}
+.sh{background:var(--bg);width:100%;max-height:88%;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.hero{text-align:center;padding:40px 8px 10px}.hero h1{font-size:26px;margin:8px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var L='en',role=null,tab='find',sheet=null,F={lang:'',c:0,k:0},R={},RN='',CK={},V={id:1,bg:0,cpr:0,ref:0,bio:0},AC='';
+var T=function(e,z){return L==='en'?e:z};
+var CG=[
+{n:'Mei L.',z:'美玲',l:['Mandarin','English'],y:12,s:['C-section','Cooking'],r:330,loc:'Arcadia',rt:4.9,rf:3,cpr:1,teach:1,b:['12 yrs; traditional Cantonese-style soups, trained in C-section recovery care.','12年經驗；擅長廣式月子湯水與剖腹產術後護理。']},
+{n:'Aunt Fang',z:'方阿姨',l:['Mandarin','Shanghainese'],y:20,s:['Cooking','Twins'],r:380,loc:'San Gabriel',rt:4.8,rf:4,cpr:1,teach:0,b:['20 yrs; twins and breastfeeding support; Shanghainese home cooking.','20年經驗；雙胞胎與母乳支持；上海家常月子餐。']},
+{n:'Grace W.',z:'Grace',l:['English','Mandarin'],y:6,s:['C-section'],r:290,loc:'Pasadena',rt:4.7,rf:2,cpr:1,teach:1,b:['Modern blend: lactation-certified, lighter traditional meals.','現代融合：具泌乳顧問證照，月子餐較清淡。']},
+{n:'Yan C.',z:'燕姐',l:['Cantonese','Mandarin'],y:15,s:['Cooking','C-section','Twins'],r:410,loc:'Monterey Park',rt:5.0,rf:5,cpr:0,teach:1,b:['15 yrs; full traditional month, Cantonese and Mandarin households.','15年經驗；全套傳統月子，粵語／國語家庭皆可。']}];
+var LG=['Mandarin','Cantonese','Shanghainese','English'];
+function tg(c){return c.l.concat(c.s).map(function(x){return '<span class="tag">'+x+'</span>'}).join('')+'<br><span class="tag v">✓ '+T('ID & background','身分與背景')+'</span><span class="tag v">✓ '+c.rf+' '+T('references','位推薦人')+'</span>'+(c.cpr?'<span class="tag v">✓ CPR</span>':'')+(c.teach?'<span class="tag">'+T('Teaches parents','會教爸媽')+'</span>':'')}
+function topbar(){return '<header><b>🍲 '+T('Yuesao Match','月嫂配對')+'</b><span><button class="ib" data-a="lang">'+(L==='en'?'中文':'English')+'</button> <button class="ib" data-a="home">⇄</button></span></header>'}
+function welcome(){return '<main><div class="hero"><div style="font-size:56px">🍲</div><h1>'+T('Trusted postpartum care','值得信賴的月子照護')+'</h1><p class="mut">'+T('Find a vetted 月嫂 — or offer your care to families who need you.','找到經過查核的月嫂，或讓需要您的家庭找到您。')+'</p></div><button class="btn" data-a="role" data-v="fam">'+T('I’m looking for care','我在找月嫂')+'</button><button class="btn g" data-a="role" data-v="cg">'+T('I’m a 月嫂 / caregiver','我是月嫂／照顧者')+'</button><p class="mut" style="text-align:center;margin-top:18px"><button class="ib" data-a="lang">'+(L==='en'?'中文':'English')+'</button></p><p class="mut" style="text-align:center">'+T('Prototype with sample data. Nothing is saved or sent.','原型，使用範例資料，不會儲存或傳送任何資料。')+'</p></main>'}
+function find(){var h='<div class="chips">'+LG.map(function(l){return '<button class="pill'+(F.lang===l?' on':'')+'" data-a="fl" data-v="'+l+'">'+l+'</button>'}).join('')+'<button class="pill'+(F.c?' on':'')+'" data-a="fc" data-v="c">'+T('C-section','剖腹產護理')+'</button><button class="pill'+(F.k?' on':'')+'" data-a="fc" data-v="k">'+T('Cooking','月子餐')+'</button></div>';
+var l=CG.filter(function(c){return (!F.lang||c.l.indexOf(F.lang)>-1)&&(!F.c||c.s.indexOf('C-section')>-1)&&(!F.k||c.s.indexOf('Cooking')>-1)});
+h+=l.length?l.map(function(c,i){return '<div class="card" data-a="open" data-v="'+CG.indexOf(c)+'"><div class="row"><b>'+(L==='en'?c.n:c.z+' · '+c.n)+'</b><b>$'+c.r+T('/day','/天')+'</b></div><div class="mut">★'+c.rt+' · '+c.loc+' · '+c.y+T(' yrs (self-reported)',' 年（自述）')+'</div>'+tg(c)+'</div>'}).join(''):'<p class="mut">'+T('No matches. Try removing a filter.','沒有符合的人選，請取消一些條件。')+'</p>';return h}
+function plan(){var st=R[RN]||0,s=[[T('Intro requested','已申請介紹'),st>=1],[T('Free video call with '+(RN||'her'),'與'+(RN||'她')+'免費視訊面談'),st>=2],[T('Contract and deposit','簽約與訂金'),0],[T('Check-ins on day 3, 7 and 14','第3、7、14天關心'),0]];
+var h='';if(st){h+='<div class="card"><b>'+T('Your caregiver: ','您的月嫂：')+RN+'</b>'+s.map(function(x){return '<div class="step"><div class="dot'+(x[1]?' d':'')+'">'+(x[1]?'✓':'')+'</div><div>'+x[0]+'</div></div>'}).join('')+'<p class="mut">'+T('If she leaves early: replacement or pro-rated refund (proposed).','若她提前離開：換人或按比例退費（擬議）。')+'</p></div>'}
+else h+='<div class="card"><b>'+T('No caregiver yet','還沒有選擇月嫂')+'</b><p class="mut">'+T('Open a profile in Find and request an intro or a free video call.','在「找月嫂」開啟個人頁，申請介紹或免費視訊。')+'</p><button class="btn" data-a="tab" data-v="find">'+T('Browse caregivers','瀏覽月嫂')+'</button></div>';
+var ck=[['Decide live-in or daytime help','決定住家或日間協助'],['Set a daily budget range','設定每日預算範圍'],['Tell relatives what help you want','告訴親友您需要的協助'],['Prepare questions for the video call','準備視訊面談的問題'],['Book 2–3 months before your due date','預產期前2–3個月預約']];
+return h+'<div class="card"><b>'+T('Before the baby arrives','寶寶出生前')+'</b>'+ck.map(function(x,i){return '<div class="step"><button class="dot'+(CK[i]?' d':'')+'" data-a="ck" data-v="'+i+'" aria-label="check">'+(CK[i]?'✓':'')+'</button><div>'+T(x[0],x[1])+'</div></div>'}).join('')+'</div>'}
+function help(){var q=[['What if she leaves early?','如果她提前離開怎麼辦？','We would find a replacement or refund your fee pro rata (proposed policy).','我們會協助換人，或按比例退還費用（擬議政策）。'],['How do payments work?','費用如何支付？','Our placement fee is paid to us. Her wages are paid to her directly, usually a deposit plus weekly payments, per the contract (proposed).','仲介費支付給我們；月嫂薪資由您依合約直接支付，通常是訂金加每週付款（擬議）。'],['What do “verified” and “self-reported” mean?','「已查核」和「自述」是什麼意思？','Verified means we checked a document or reference. Self-reported, like years of experience, is what she told us.','已查核是指我們核對過文件或推薦人；自述（例如年資）是她告訴我們的資料。'],['Can I talk to a person?','可以和真人聊嗎？','Yes — message us on WeChat or call (placeholder).','可以，歡迎用微信或電話聯絡我們（示意）。']];
+return q.map(function(x){return '<details><summary>'+T(x[0],x[1])+'</summary><p class="mut">'+T(x[2],x[3])+'</p></details>'}).join('')}
+function req(){var h='<div class="card"><div class="row"><b>'+T('New request','新請求')+'</b><span class="tag">'+T('sample','範例')+'</span></div><p style="margin:6px 0">'+T('Family in Arcadia · due Feb 12 · wants Mandarin, C-section care and cooking · about 26 days','Arcadia 家庭 · 預產期2月12日 · 需要國語、剖腹產護理與月子餐 · 約26天')+'</p><div class="mut">'+T('Estimated: 26 days × $330 = $8,580','預估：26天 × $330 = $8,580')+'</div>';
+if(!AC)h+='<button class="btn" data-a="acc">'+T('Accept','接受')+'</button><button class="btn g" data-a="ask">'+T('Ask a question first','先問問題')+'</button><button class="btn g" data-a="dec">'+T('Decline','婉拒')+'</button><p class="mut">'+T('You can decline any request — it never hurts your profile.','您可以婉拒任何請求，不會影響您的個人頁。')+'</p>';
+else h+='<p><b>'+(AC==='yes'?T('Accepted ✓ We will schedule a video call with the family (simulated).','已接受 ✓ 我們會安排與家庭的視訊面談（模擬）。'):AC==='ask'?T('We will relay your question and tell you the answer (simulated).','我們會轉達您的問題並回覆您（模擬）。'):T('Declined. No problem — we will keep looking for a better fit.','已婉拒，沒問題，我們會繼續為您尋找更適合的家庭。'))+'</b></p>';return h+'</div>'}
+function prof(){var it=[['id','Government ID','政府核發身分證件'],['bg','Background check','背景查核'],['cpr','CPR / first aid','CPR／急救'],['ref','2 references','2位推薦人'],['bio','Short intro about you','簡短自我介紹']],n=0;it.forEach(function(x){if(V[x[0]])n++});var p=n*20;
+return '<div class="card"><b>'+T('Profile strength: ','個人頁完整度：')+p+'%</b><div class="bar"><i style="width:'+p+'%"></i></div><p class="mut">'+T('Tap to mark what you have added. Verified profiles are easier for families to trust (our hypothesis).','點選標示您已加入的項目。已查核的個人頁更容易獲得信任（我們的假設）。')+'</p>'+it.map(function(x){return '<div class="step"><button class="dot'+(V[x[0]]?' d':'')+'" data-a="vf" data-v="'+x[0]+'" aria-label="toggle">'+(V[x[0]]?'✓':'')+'</button><div>'+T(x[1],x[2])+'</div></div>'}).join('')+'</div>'}
+function pay(){var s=[['Deposit before you start','開工前的訂金','paid by the family to you','由家庭直接支付給您'],['Weekly payments','每週付款','agreed in the contract','依合約約定'],['Final payment at the end','結束時的尾款','with a simple receipt','附簡單收據']];
+return '<div class="card"><b>'+T('How you get paid (proposed)','您如何收款（擬議）')+'</b><p class="mut">'+T('We charge families, not you. Your wages come directly from the family, following a contract we help you with.','我們向家庭收費，不向您收費。薪資由家庭依合約直接支付，合約由我們協助準備。')+'</p>'+s.map(function(x,i){return '<div class="step"><div class="dot">'+(i+1)+'</div><div><b>'+T(x[0],x[1])+'</b><div class="mut">'+T(x[2],x[3])+'</div></div></div>'}).join('')+'</div><div class="card"><b>'+T('Later (needs legal review)','之後（需法律審查）')+'</b><p class="mut">'+T('Protected payments through the app, so money is held until check-ins are done.','透過App保障付款，款項在完成關心回訪後才放款。')+'</p></div>'}
+function sh(){var c=CG[+sheet],st=R[c.n]||0;return '<div class="ov" data-a="close"><div class="sh"><div class="row"><b style="font-size:20px">'+(L==='en'?c.n:c.z+' · '+c.n)+'</b><button class="ib" data-a="close">✕</button></div><div class="mut">★'+c.rt+' · '+c.loc+' · $'+c.r+T('/day','/天')+'</div><p>'+T(c.b[0],c.b[1])+'</p>'+tg(c)+'<p class="mut">'+T('Self-reported: ','自述：')+c.y+T(' years of experience. Everything marked ✓ was checked by us.',' 年經驗。標示 ✓ 的項目皆由我們查核。')+'</p><button class="btn" data-a="video" data-v="'+c.n+'">📹 '+T('Free video call','免費視訊面談')+'</button><button class="btn g" data-a="req" data-v="'+c.n+'">'+T('Request intro','申請介紹')+'</button></div></div>'}
+function draw(){var a=document.getElementById('app'),m=a.querySelector('main'),y=m?m.scrollTop:0;document.documentElement.lang=L==='en'?'en':'zh-Hant';
+if(!role){a.innerHTML=welcome();return}
+var tb=role==='fam'?[['find','🔎',T('Find','找月嫂')],['plan','📋',T('My plan','我的計畫')],['help','💬',T('Help','協助')]]:[['req','📥',T('Requests','請求')],['prof','👤',T('Profile','個人頁')],['pay','💵',T('Pay','收款')]];
+var sc={find:find,plan:plan,help:help,req:req,prof:prof,pay:pay};
+a.innerHTML=topbar()+'<main>'+sc[tab]()+'<p class="mut" style="text-align:center">'+T('Prototype · sample data','原型・範例資料')+'</p></main><nav>'+tb.map(function(x){return '<button class="'+(tab===x[0]?'on':'')+'" data-a="tab" data-v="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('')+'</nav>'+(sheet!==null?sh():'');
+var m2=a.querySelector('main');if(m2)m2.scrollTop=y}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,v=b.dataset.v;
+if(a==='role'){role=v;tab=v==='fam'?'find':'req'}
+else if(a==='home'){role=null;sheet=null}
+else if(a==='tab'){tab=v;sheet=null}
+else if(a==='lang'){L=L==='en'?'zh':'en'}
+else if(a==='fl'){F.lang=F.lang===v?'':v}
+else if(a==='fc'){F[v]=F[v]?0:1}
+else if(a==='open'){sheet=v}
+else if(a==='close'){if(b.classList.contains('ov')&&e.target.closest('.sh'))return;sheet=null}
+else if(a==='req'){RN=v;R[v]=Math.max(R[v]||0,1);sheet=null;tab='plan'}
+else if(a==='video'){RN=v;R[v]=2;sheet=null;tab='plan'}
+else if(a==='ck'){CK[v]=!CK[v]}
+else if(a==='vf'){V[v]=V[v]?0:1}
+else if(a==='acc'){AC='yes'}else if(a==='ask'){AC='ask'}else if(a==='dec'){AC='no'}
+draw()});
+draw();
+</script>
+</body>
+</html>
